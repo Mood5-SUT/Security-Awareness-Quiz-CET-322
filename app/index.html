@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberShield Academy · Welcome</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <script>
+    (function(){ document.documentElement.classList.toggle('dark', (localStorage.getItem('cs_theme')||'dark') === 'dark'); })();
+  </script>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body class="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans">
+
+  <button onclick="toggleTheme()" id="themeBtn" aria-label="Toggle theme" class="fixed top-4 right-4 w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center shadow-md z-50"></button>
+
+  <!-- Nav -->
+  <header class="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-600 flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+        </div>
+        <div>
+          <h1 class="text-base font-bold">CyberShield Academy</h1>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400">Security Awareness Portal</p>
+        </div>
+      </div>
+      <div class="flex gap-2 mr-12 sm:mr-0">
+        <a href="/login.html" class="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700">Sign In</a>
+        <a href="/signup.html" class="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-white shadow-md shadow-emerald-500/20">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main class="max-w-6xl mx-auto px-4 py-12">
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold mb-4">
+        🛡️ Privacy-First · Synthetic Data Only
+      </span>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
+        Reduce <span class="text-emerald-500">Human-Factor</span> Cyber Risk
+      </h1>
+      <p class="text-lg text-slate-600 dark:text-slate-300 mb-8">
+        A two-component security awareness platform for campus students and organizational staff. Complete interactive courses, take the 9-question assessment, and track results in a persistent data store.
+      </p>
+      <div class="flex flex-wrap gap-3 justify-center">
+        <a href="/signup.html" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold shadow-lg shadow-emerald-500/30">Create Account →</a>
+        <a href="/login.html" class="px-6 py-3 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-bold border border-slate-200 dark:border-slate-700">Sign In</a>
+      </div>
+    </div>
+
+    <!-- How it works -->
+    <div class="mt-20">
+      <h2 class="text-2xl font-bold text-center mb-8">How It Works</h2>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-500/15 flex items-center justify-center mb-4 text-emerald-600 dark:text-emerald-400 text-2xl font-bold">1</div>
+          <h3 class="font-bold mb-2">Sign Up</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Create an account with a username and password. New accounts start as <strong>standard users</strong>. Admin roles are assigned by the organization.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+          <div class="w-12 h-12 rounded-xl bg-cyan-100 dark:bg-cyan-500/15 flex items-center justify-center mb-4 text-cyan-600 dark:text-cyan-400 text-2xl font-bold">2</div>
+          <h3 class="font-bold mb-2">Learn &amp; Assess</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Complete 3 interactive security courses — phishing, passwords, safe browsing — then take the 9-question quiz. Instant scoring with rationales.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+          <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-500/15 flex items-center justify-center mb-4 text-purple-600 dark:text-purple-400 text-2xl font-bold">3</div>
+          <h3 class="font-bold mb-2">Track Results</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">All scores, timestamps, and course progress are stored in a persistent MySQL database. Admins can view, filter, and export the full audit log.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two components -->
+    <div class="mt-16 grid md:grid-cols-2 gap-5">
+      <div class="bg-gradient-to-br from-emerald-50 to-cyan-50 dark:from-slate-900 dark:to-emerald-950/40 border border-emerald-200 dark:border-slate-800 rounded-2xl p-6">
+        <span class="text-xs font-mono font-bold px-2 py-1 rounded bg-emerald-500 text-white">COMPONENT 1</span>
+        <h3 class="text-xl font-bold mt-3 mb-2">Quiz Web Application</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300">Serves 3 domains — phishing, password hygiene, safe browsing. Evaluates answers and displays immediate scores with explanations.</p>
+      </div>
+      <div class="bg-gradient-to-br from-cyan-50 to-purple-50 dark:from-slate-900 dark:to-cyan-950/40 border border-cyan-200 dark:border-slate-800 rounded-2xl p-6">
+        <span class="text-xs font-mono font-bold px-2 py-1 rounded bg-cyan-500 text-white">COMPONENT 2</span>
+        <h3 class="text-xl font-bold mt-3 mb-2">Results Data Store</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300">MySQL-backed persistence logs usernames, timestamps, and quiz scores — surviving restarts and scaling events across the organization.</p>
+      </div>
+    </div>
+
+    <!-- Roles -->
+    <div class="mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8">
+      <h2 class="text-2xl font-bold text-center mb-6">Two Roles, One Portal</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <div class="flex items-center gap-2 mb-2"><span class="text-xl">👤</span><h3 class="font-bold text-lg">User</h3></div>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <li>✓ Take all 3 security courses</li>
+            <li>✓ Complete the 9-question quiz</li>
+            <li>✓ See personal score &amp; explanations</li>
+            <li>✓ Results auto-logged to shared store</li>
+          </ul>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 mb-2"><span class="text-xl">🛡️</span><h3 class="font-bold text-lg">Admin</h3></div>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <li>✓ All User features</li>
+            <li>✓ View full Results Data Store (all users)</li>
+            <li>✓ Filter, search, export CSV/JSON</li>
+            <li>✓ Verify persistence across restarts &amp; scaling</li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-center text-xs text-slate-500 dark:text-slate-400 mt-6">Role is determined automatically from your database account on login.</p>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-4 mt-8 text-center text-xs text-slate-400">
+    CyberShield · Synthetic data only · No PII stored
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      const h = document.documentElement;
+      h.classList.toggle('dark');
+      localStorage.setItem('cs_theme', h.classList.contains('dark') ? 'dark' : 'light');
+      paintThemeIcon();
+    }
+    function paintThemeIcon() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('themeBtn').innerHTML = dark
+        ? '<svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>'
+        : '<svg class="w-5 h-5 text-slate-700" fill="currentColor" viewBox="0 0 24 24"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>';
+    }
+    paintThemeIcon();
+  </script>
+</body>
+</html>

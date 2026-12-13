@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cybershield-config
+  labels:
+    app: cybershield
+data:
+  PORT: "3000"
+  DB_HOST: "mysql-service"
+  DB_PORT: "3306"
+  DB_NAME: "cybershield"
+  COOKIE_SECURE: "false"
+  AUTO_INIT_DB: "true"
+  NODE_ENV: "production"

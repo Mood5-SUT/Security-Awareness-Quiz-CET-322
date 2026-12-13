@@ -1,0 +1,57 @@
+# Optional Docker Compose file for Stage 2 (Containers)
+# Run from repo root: docker compose -f docker/docker-compose.yml up -d --build
+# Note: All passwords below are local synthetic demo placeholders only.
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: cybershield-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-demo_root_pass}
+      MYSQL_DATABASE: cybershield
+      MYSQL_USER: cybershield
+      MYSQL_PASSWORD: ${DB_PASSWORD:-demo_app_pass}
+    volumes:
+      - cybershield_mysql_data:/var/lib/mysql
+      - ../app/sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    networks:
+      - cybershield-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-demo_root_pass}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  app:
+    build:
+      context: ../app
+      dockerfile: ../docker/Dockerfile
+    image: cybershield-app:v1
+    container_name: cybershield-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: cybershield
+      DB_PASSWORD: ${DB_PASSWORD:-demo_app_pass}
+      DB_NAME: cybershield
+      SESSION_SECRET: ${SESSION_SECRET:-demo_session_secret_change_in_prod}
+      COOKIE_SECURE: "false"
+      AUTO_INIT_DB: "true"
+      NODE_ENV: production
+    ports:
+      - "8080:3000"
+    networks:
+      - cybershield-net
+
+volumes:
+  cybershield_mysql_data:
+
+networks:
+  cybershield-net:
+    driver: bridge

@@ -1,0 +1,21 @@
+# ==========================================================
+# CyberShield — Systemd unit for Stage 1 Ubuntu VM
+# Install to: /etc/systemd/system/cybershield.service
+# ==========================================================
+[Unit]
+Description=CyberShield Security Awareness Quiz Backend
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/cybershield/server
+EnvironmentFile=/var/www/cybershield/server/.env
+ExecStart=/usr/bin/node /var/www/cybershield/server/server.js
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

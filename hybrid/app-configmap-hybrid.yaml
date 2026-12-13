@@ -1,0 +1,17 @@
+# Stage 4 (Hybrid): Point DB_HOST to the Stage 1 Ubuntu VM IP address!
+# Replace 192.168.56.101 with the actual IP printed by `ip addr` on your VM.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cybershield-hybrid-config
+  labels:
+    app: cybershield
+    stage: hybrid
+data:
+  PORT: "3000"
+  DB_HOST: "192.168.56.101"
+  DB_PORT: "3306"
+  DB_NAME: "cybershield"
+  COOKIE_SECURE: "false"
+  AUTO_INIT_DB: "true"
+  NODE_ENV: "production"

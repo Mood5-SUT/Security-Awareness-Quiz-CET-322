@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberShield · Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <script>
+    (function(){
+      document.documentElement.classList.toggle('dark', (localStorage.getItem('cs_theme')||'dark') === 'dark');
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body class="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans">
+
+  <div id="toasts" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
+
+  <!-- Loading screen (shown until auth check completes) -->
+  <div id="loading" class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-50 dark:bg-slate-950">
+    <div class="text-center">
+      <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-cyan-600 inline-flex items-center justify-center mb-3 animate-pulse">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+      </div>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Verifying session…</p>
+    </div>
+  </div>
+
+  <!-- App (hidden until auth) -->
+  <div id="appRoot" class="hidden min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-600 flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+          </div>
+          <div>
+            <h1 class="text-base font-bold">CyberShield</h1>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400">Security Awareness Portal</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="toggleTheme()" id="themeBtn" aria-label="Toggle theme" class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center"></button>
+          <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 rounded-lg">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="activeUser" class="font-mono text-xs text-emerald-600 dark:text-cyan-300">—</span>
+            <span id="rolePill" class="text-[10px] font-bold px-1.5 py-0.5 rounded"></span>
+          </div>
+          <button onclick="logout()" title="Sign out" class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-rose-50 dark:hover:bg-rose-500/10">
+            <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav class="max-w-6xl mx-auto px-4 pb-3 flex gap-1 overflow-x-auto">
+        <button onclick="go('dashboard')" data-tab="dashboard" class="tab px-3 py-1.5 rounded-lg text-sm whitespace-nowrap">Dashboard</button>
+        <button onclick="go('courses')"   data-tab="courses"   class="tab px-3 py-1.5 rounded-lg text-sm whitespace-nowrap">Courses</button>
+        <button onclick="go('quiz')"      data-tab="quiz"      class="tab px-3 py-1.5 rounded-lg text-sm whitespace-nowrap">Quiz</button>
+        <button id="adminTab" onclick="go('admin')" data-tab="admin" class="tab px-3 py-1.5 rounded-lg text-sm whitespace-nowrap hidden">Admin</button>
+      </nav>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+      <!-- DASHBOARD -->
+      <section id="tab-dashboard" class="space-y-5">
+        <div class="bg-gradient-to-br from-white to-emerald-50 dark:from-slate-900 dark:to-emerald-950/40 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+          <h2 class="text-2xl font-bold mb-2">Welcome, <span id="dashName" class="text-emerald-500">user</span></h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">Complete the 3 courses, take the 9-question quiz, and check results. All data uses synthetic usernames — no PII.</p>
+          <div class="flex gap-2 flex-wrap">
+            <button onclick="go('courses')" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-semibold shadow-md">Start Courses</button>
+            <button onclick="go('quiz')" class="px-4 py-2 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm font-semibold border border-slate-200 dark:border-slate-700">Take Quiz</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4"><div class="text-xs text-slate-500 dark:text-slate-400">Quiz Logs</div><div id="kpiTotal" class="text-2xl font-mono font-bold">0</div></div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4"><div class="text-xs text-slate-500 dark:text-slate-400">Mean Score</div><div id="kpiAvg" class="text-2xl font-mono font-bold text-emerald-500">0%</div></div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4"><div class="text-xs text-slate-500 dark:text-slate-400">Pass Rate</div><div id="kpiPass" class="text-2xl font-mono font-bold">0%</div></div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4"><div class="text-xs text-slate-500 dark:text-slate-400">Courses</div><div id="kpiCourses" class="text-2xl font-mono font-bold text-cyan-500">0/3</div></div>
+        </div>
+      </section>
+
+      <!-- COURSES -->
+      <section id="tab-courses" class="hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-lg font-bold">Security Courses</h2>
+          <div class="text-sm text-slate-500 dark:text-slate-400">Progress: <span id="courseProgress" class="font-mono text-emerald-500">0/3</span></div>
+        </div>
+        <div id="courseList" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+        <div id="courseReader" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5"></div>
+      </section>
+
+      <!-- QUIZ -->
+      <section id="tab-quiz" class="hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-wrap gap-2 items-center justify-between">
+          <div>
+            <h2 class="text-lg font-bold">Awareness Quiz</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Logged in as <span id="quizUser" class="font-mono text-emerald-600 dark:text-cyan-300">—</span></p>
+          </div>
+        </div>
+        <div id="quizSummary" class="hidden bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-500/40 rounded-xl p-5"></div>
+        <form id="quizForm" onsubmit="submitQuiz(event)" class="space-y-3">
+          <div id="quizList" class="space-y-3"></div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-wrap gap-2 items-center justify-between">
+            <div class="text-sm text-slate-500 dark:text-slate-400">Answered <span id="answeredCount" class="font-mono font-semibold">0</span>/9</div>
+            <div class="flex gap-2">
+              <button type="button" onclick="resetQuiz()" class="px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm border border-slate-200 dark:border-slate-700">Reset</button>
+              <button type="submit" id="submitQuizBtn" class="px-5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-bold shadow-md">Submit &amp; Log</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ADMIN -->
+      <section id="tab-admin" class="hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-wrap gap-2 items-center justify-between">
+          <div>
+            <h2 class="text-lg font-bold">Results Data Store</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Persistent synthetic telemetry · Admin only</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="exportJSON()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold">Export JSON</button>
+            <button onclick="exportCSV()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold">Export CSV</button>
+            <button onclick="refreshAdmin()" class="px-3 py-1.5 rounded-lg bg-cyan-100 dark:bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-500/30 text-xs font-semibold">Refresh</button>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <div class="p-3 border-b border-slate-200 dark:border-slate-800 flex gap-2">
+            <input id="search" oninput="renderTable()" placeholder="Filter username..." class="bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs font-mono flex-1 max-w-xs" />
+            <select id="statusFilter" onchange="renderTable()" class="bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1.5 text-xs">
+              <option value="all">All</option>
+              <option value="PASS">Pass</option>
+              <option value="NEEDS_REVIEW">Needs Review</option>
+            </select>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50 dark:bg-slate-950/70 text-[11px] uppercase text-slate-500 dark:text-slate-400 font-mono">
+                <tr>
+                  <th class="py-2 px-3 text-left">User</th>
+                  <th class="py-2 px-3 text-left">Time</th>
+                  <th class="py-2 px-3 text-left">Courses</th>
+                  <th class="py-2 px-3 text-left">Score</th>
+                  <th class="py-2 px-3 text-left">Status</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-3 mt-8 text-center text-xs text-slate-400">
+      CyberShield · Synthetic data only · No PII stored <span id="podInfo" class="font-mono ml-2"></span>
+    </footer>
+  </div>
+
+  <script src="/assets/auth.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
